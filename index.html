@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandForge AI — Generative Branding Automation</title>
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+<header>
+  <div class="logo">BrandForge <span class="logo-badge">AI</span></div>
+  <nav>
+    <a onclick="scrollToDemo()">Demo</a>
+    <a onclick="scrollToSection('features-section')">Features</a>
+    <a onclick="scrollToSection('tech-section')">Technology</a>
+    <a onclick="scrollToSection('novelty-section')">Compare</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section style="max-width:1200px; margin:0 auto; padding:0 3rem;">
+  <div class="hero" style="padding-left:0; padding-right:0;">
+    <div>
+      <div class="hero-label">Generative AI Platform</div>
+      <h1>Build a Brand<br>from <em>Nothing</em><br>to Launch-Ready.</h1>
+      <p class="hero-desc">One platform. Nine AI modules. A complete brand identity — names, logos, copy, protection, ads, sentiment analysis, and taglines — generated end-to-end. Built for startups who can't afford to wait.</p>
+      <a class="hero-cta" onclick="scrollToDemo()">Try the Demo <span>→</span></a>
+      <div class="stats-strip">
+        <div class="stat-cell"><span class="stat-number" data-count="9">0</span><div class="stat-label">Modules Integrated</div></div>
+        <div class="stat-cell"><span class="stat-number" data-count="90">0</span><div class="stat-label">% Time Saved</div></div>
+        <div class="stat-cell"><span class="stat-number" data-count="1">0</span><div class="stat-label">Unified Platform</div></div>
+      </div>
+    </div>
+
+    <div class="pipeline-panel">
+      <div class="pipeline-title">// 9-Module Automation Pipeline</div>
+      <div class="pipeline-steps" id="pipelineSteps">
+        <div class="p-step active"><div class="p-step-icon">👤</div><div class="p-step-info"><div class="p-step-name">User Input Module</div><div class="p-step-desc">Profile · industry · tone · audience</div></div><span class="p-step-status">Active</span></div>
+        <div class="p-step"><div class="p-step-icon">✦</div><div class="p-step-info"><div class="p-step-name">Brand Name Generation</div><div class="p-step-desc">LLM · semantic scoring · uniqueness</div></div><span class="p-step-status">Ready</span></div>
+        <div class="p-step"><div class="p-step-icon">🎨</div><div class="p-step-info"><div class="p-step-name">Logo Synthesis</div><div class="p-step-desc">Diffusion · style transfer · prompts</div></div><span class="p-step-status">Ready</span></div>
+        <div class="p-step"><div class="p-step-icon">🛡️</div><div class="p-step-info"><div class="p-step-name">Brand Protection</div><div class="p-step-desc">Plagiarism · domain · trademark risk</div></div><span class="p-step-status">Ready</span></div>
+        <div class="p-step"><div class="p-step-icon">📝</div><div class="p-step-info"><div class="p-step-name">Content Automation</div><div class="p-step-desc">Taglines · web copy · social captions</div></div><span class="p-step-status">Ready</span></div>
+        <div class="p-step"><div class="p-step-icon">📊</div><div class="p-step-info"><div class="p-step-name">Sentiment Analysis</div><div class="p-step-desc">Audience resonance · feedback scoring</div></div><span class="p-step-status">Ready</span></div>
+        <div class="p-step"><div class="p-step-icon">📣</div><div class="p-step-info"><div class="p-step-name">Ad Creative Generator</div><div class="p-step-desc">Copy · banners · video scripts</div></div><span class="p-step-status">Ready</span></div>
+        <div class="p-step"><div class="p-step-icon">🤖</div><div class="p-step-info"><div class="p-step-name">Branding Assistant</div><div class="p-step-desc">Conversational strategy · advice</div></div><span class="p-step-status">Ready</span></div>
+        <div class="p-step"><div class="p-step-icon">✍️</div><div class="p-step-info"><div class="p-step-name">Tagline Generator</div><div class="p-step-desc">Slogans · brand phrases · recall</div></div><span class="p-step-status">Ready</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE DEMO (all 10 modules) -->
+<section id="demo-section" class="demo-section reveal">
+  <div class="section-header">
+    <span class="section-num">01 — Modules</span>
+    <h2 class="section-title">Your Brand, Module by Module</h2>
+  </div>
+
+  <!-- MODULE TABS -->
+  <div class="module-tabs">
+    <div class="module-tab pipeline-master-tab" onclick="switchModule('mpipeline', this)">⚡ Full Pipeline</div>
+    <div class="module-tab active" onclick="switchModule('m1', this)">01 · User Input</div>
+    <div class="module-tab" onclick="switchModule('m2', this)">02 · Brand Names</div>
+    <div class="module-tab" onclick="switchModule('m3', this)">03 · Logo Concepts</div>
+    <div class="module-tab" onclick="switchModule('m4', this)">04 · Brand Protection</div>
+    <div class="module-tab" onclick="switchModule('m5', this)">05 · Content</div>
+    <div class="module-tab" onclick="switchModule('m6', this)">06 · Sentiment</div>
+    <div class="module-tab" onclick="switchModule('m7', this)">07 · Ad Creatives</div>
+    <div class="module-tab" onclick="switchModule('m8', this)">08 · AI Assistant</div>
+    <div class="module-tab" onclick="switchModule('mtagline', this)">10 · Taglines</div>
+  </div>
+
+  <!-- ─── MODULE PIPELINE: FULL AUTO ─── -->
+  <div class="module-panel" id="panel-mpipeline">
+    <div class="pipeline-master-wrapper">
+
+      <div class="pipeline-master-intro">
+        <div class="pm-badge">⚡ Automated Full Pipeline</div>
+        <h3 class="pm-title">One Description. Ten Modules. Complete Brand.</h3>
+        <p class="pm-desc">Describe your brand idea in a single sentence. The pipeline will automatically run all 10 modules in sequence — from brand profile through to tagline generation — and display each result as it completes.</p>
+      </div>
+
+      <div class="pm-input-area">
+        <label class="input-label">Your Brand Description</label>
+        <textarea class="input-field pm-textarea" id="pm-description" placeholder="e.g. A bold, eco-conscious skincare brand for Gen Z women who care about sustainability and self-expression..."></textarea>
+        <div class="pm-meta-row">
+          <div class="pm-meta-item">
+            <label class="input-label" style="margin-bottom:0.3rem;">Industry</label>
+            <input class="input-field" id="pm-industry" type="text" placeholder="e.g. Beauty & Wellness" style="font-size:0.72rem;">
+          </div>
+          <div class="pm-meta-item">
+            <label class="input-label" style="margin-bottom:0.3rem;">Target Audience</label>
+            <input class="input-field" id="pm-audience" type="text" placeholder="e.g. Gen Z women, 18–28" style="font-size:0.72rem;">
+          </div>
+        </div>
+        <button class="generate-btn pm-run-btn" id="pm-run-btn" onclick="runFullPipeline()">
+          <span id="pm-btn-text">⚡ Launch Full Pipeline</span>
+        </button>
+      </div>
+
+      <div class="pm-pipeline-track" id="pm-pipeline-track">
+        <div class="pm-step" id="pm-step-m1" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>👤</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">01</span>
+              <span class="pm-step-name">Brand Profile</span>
+              <span class="pm-step-badge" id="pm-badge-m1">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m1"><span class="pm-idle-text">Will generate brand identity overview, audience profile &amp; tone guidelines.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-m2" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>✦</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">02</span>
+              <span class="pm-step-name">Brand Names</span>
+              <span class="pm-step-badge" id="pm-badge-m2">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m2"><span class="pm-idle-text">Will generate 10 unique brand name candidates with rationale.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-m3" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>🎨</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">03</span>
+              <span class="pm-step-name">Logo Concepts</span>
+              <span class="pm-step-badge" id="pm-badge-m3">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m3"><span class="pm-idle-text">Will produce 3 logo concepts with Stable Diffusion prompts &amp; colour palettes.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-m4" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>🛡️</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">04</span>
+              <span class="pm-step-name">Brand Protection</span>
+              <span class="pm-step-badge" id="pm-badge-m4">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m4"><span class="pm-idle-text">Will analyse trademark risk, domain conflicts &amp; name similarity scores.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-m5" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>📝</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">05</span>
+              <span class="pm-step-name">Content Automation</span>
+              <span class="pm-step-badge" id="pm-badge-m5">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m5"><span class="pm-idle-text">Will create taglines, website hero copy &amp; social media captions.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-m6" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>📊</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">06</span>
+              <span class="pm-step-name">Sentiment Analysis</span>
+              <span class="pm-step-badge" id="pm-badge-m6">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m6"><span class="pm-idle-text">Will simulate audience sentiment &amp; brand perception analysis.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-m7" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>📣</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">07</span>
+              <span class="pm-step-name">Ad Creatives</span>
+              <span class="pm-step-badge" id="pm-badge-m7">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m7"><span class="pm-idle-text">Will generate platform-native ad copy for Meta, Google &amp; LinkedIn.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-m8" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>🤖</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">08</span>
+              <span class="pm-step-name">Brand Strategy</span>
+              <span class="pm-step-badge" id="pm-badge-m8">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m8"><span class="pm-idle-text">Will provide strategic brand positioning &amp; competitive differentiation advice.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-m9" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>📋</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">09</span>
+              <span class="pm-step-name">Brand Guidelines</span>
+              <span class="pm-step-badge" id="pm-badge-m9">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-m9"><span class="pm-idle-text">Will produce a concise brand guidelines document with usage rules.</span></div>
+          </div>
+        </div>
+        <div class="pm-step" id="pm-step-mtagline" data-status="idle">
+          <div class="pm-step-connector"></div>
+          <div class="pm-step-dot"><span>✍️</span></div>
+          <div class="pm-step-card">
+            <div class="pm-step-header">
+              <span class="pm-step-num">10</span>
+              <span class="pm-step-name">Tagline Generator</span>
+              <span class="pm-step-badge" id="pm-badge-mtagline">Waiting</span>
+            </div>
+            <div class="pm-step-output" id="pm-out-mtagline"><span class="pm-idle-text">Will craft 15 memorable taglines across different styles — punchy, emotional, witty, and bold.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-complete-banner" id="pm-complete-banner" style="display:none;">
+        <span class="pm-complete-icon">✦</span>
+        <div>
+          <div class="pm-complete-title">Pipeline Complete</div>
+          <div class="pm-complete-sub">Your full brand package has been generated across all 10 modules.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── MODULE 1: USER INPUT ─── -->
+  <div class="module-panel active" id="panel-m1">
+    <div class="generator-grid">
+      <div>
+        <div class="input-group"><label class="input-label">Industry / Sector</label><input class="input-field" id="m1-industry" type="text" placeholder="e.g. FinTech, Health & Wellness, SaaS…"></div>
+        <div class="input-group"><label class="input-label">Target Audience</label><input class="input-field" id="m1-audience" type="text" placeholder="e.g. Gen Z entrepreneurs, enterprise CTOs…"></div>
+        <div class="input-group"><label class="input-label">Core Keywords</label><input class="input-field" id="m1-keywords" type="text" placeholder="e.g. innovation, trust, bold, minimal…"></div>
+        <div class="input-group"><label class="input-label">Brand Tone</label>
+          <div class="tag-pills">
+            <span class="tag-pill selected" onclick="togglePill(this)">Bold</span>
+            <span class="tag-pill" onclick="togglePill(this)">Minimal</span>
+            <span class="tag-pill" onclick="togglePill(this)">Playful</span>
+            <span class="tag-pill" onclick="togglePill(this)">Luxury</span>
+            <span class="tag-pill" onclick="togglePill(this)">Trustworthy</span>
+            <span class="tag-pill" onclick="togglePill(this)">Innovative</span>
+            <span class="tag-pill" onclick="togglePill(this)">Friendly</span>
+            <span class="tag-pill" onclick="togglePill(this)">Sustainable</span>
+          </div>
+        </div>
+        <div class="input-group"><label class="input-label">Vision / Mission</label><textarea class="input-field" id="m1-vision" style="height:70px;" placeholder="What does your brand stand for?"></textarea></div>
+        <div class="input-group"><label class="input-label">Known Competitors</label><input class="input-field" id="m1-competitors" type="text" placeholder="e.g. Stripe, Notion, Figma…"></div>
+        <button class="generate-btn" onclick="runModule('m1')">⚡ Save Profile & Generate Summary</button>
+      </div>
+      <div class="output-panel">
+        <div class="output-topbar"><span class="output-topbar-title">// Brand Profile Output</span><div class="terminal-dots"><div class="terminal-dot dot-r"></div><div class="terminal-dot dot-y"></div><div class="terminal-dot dot-g"></div></div></div>
+        <div class="output-body" id="out-m1"><div class="output-placeholder"><div class="output-placeholder-icon">👤</div><div class="output-placeholder-text">Fill in your brand profile<br>and click Generate.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODULE 2: BRAND NAMES ─── -->
+  <div class="module-panel" id="panel-m2">
+    <div class="generator-grid">
+      <div>
+        <div class="input-group"><label class="input-label">Industry / Niche</label><input class="input-field" id="m2-industry" type="text" placeholder="e.g. AI fitness coaching app"></div>
+        <div class="input-group"><label class="input-label">Brand Vibe</label><input class="input-field" id="m2-vibe" type="text" placeholder="e.g. bold, futuristic, approachable"></div>
+        <div class="input-group"><label class="input-label">Keywords to Include</label><input class="input-field" id="m2-keywords" type="text" placeholder="e.g. move, flex, peak…"></div>
+        <div class="input-group"><label class="input-label">Name Style</label>
+          <select class="input-field" id="m2-style">
+            <option>Invented (Spotify, Kodak)</option>
+            <option>Descriptive (WhatsApp, YouTube)</option>
+            <option>Metaphor (Amazon, Apple)</option>
+            <option>Founder-style (Tesla, Ford)</option>
+            <option>Acronym / Initials</option>
+            <option>Mixed — surprise me</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">How Many Names?</label>
+          <select class="input-field" id="m2-count">
+            <option>5 names</option>
+            <option selected>10 names</option>
+            <option>15 names</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">Words / Sounds to Avoid</label><input class="input-field" id="m2-avoid" type="text" placeholder="e.g. 'pro', 'hub', '-ly' suffixes…"></div>
+        <button class="generate-btn" onclick="runModule('m2')">✦ Generate Brand Names</button>
+      </div>
+      <div class="output-panel">
+        <div class="output-topbar"><span class="output-topbar-title">// Generated Names</span><div class="terminal-dots"><div class="terminal-dot dot-r"></div><div class="terminal-dot dot-y"></div><div class="terminal-dot dot-g"></div></div></div>
+        <div class="output-body" id="out-m2"><div class="output-placeholder"><div class="output-placeholder-icon">✦</div><div class="output-placeholder-text">Enter your brand details<br>and generate names.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODULE 3: LOGO CONCEPTS ─── -->
+  <div class="module-panel" id="panel-m3">
+    <div class="generator-grid">
+      <div>
+        <div class="input-group"><label class="input-label">Brand Name</label><input class="input-field" id="m3-name" type="text" placeholder="e.g. NovaPeak"></div>
+        <div class="input-group"><label class="input-label">Industry</label><input class="input-field" id="m3-industry" type="text" placeholder="e.g. Clean energy startup"></div>
+        <div class="input-group"><label class="input-label">Logo Style</label>
+          <select class="input-field" id="m3-style">
+            <option>Minimalist / Modern</option>
+            <option>Geometric / Abstract</option>
+            <option>Wordmark (text-based)</option>
+            <option>Emblem / Badge</option>
+            <option>Mascot / Character</option>
+            <option>Monogram / Lettermark</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">Colour Palette Preference</label><input class="input-field" id="m3-colors" type="text" placeholder="e.g. deep navy + electric blue + white"></div>
+        <div class="input-group"><label class="input-label">Symbols / Imagery</label><input class="input-field" id="m3-symbols" type="text" placeholder="e.g. lightning bolt, leaf, mountain…"></div>
+        <div class="input-group"><label class="input-label">What to Avoid</label><input class="input-field" id="m3-avoid" type="text" placeholder="e.g. gradients, cliché tech icons…"></div>
+        <div class="input-group"><label class="input-label">Brand Mood</label><input class="input-field" id="m3-mood" type="text" placeholder="e.g. confident, sustainable, cutting-edge"></div>
+        <button class="generate-btn" onclick="runModule('m3')">🎨 Generate Logo Concepts & Prompts</button>
+      </div>
+      <div class="output-panel">
+        <div class="output-topbar"><span class="output-topbar-title">// Logo Concepts + Diffusion Prompts</span><div class="terminal-dots"><div class="terminal-dot dot-r"></div><div class="terminal-dot dot-y"></div><div class="terminal-dot dot-g"></div></div></div>
+        <div class="output-body" id="out-m3"><div class="output-placeholder"><div class="output-placeholder-icon">🎨</div><div class="output-placeholder-text">Describe your brand and<br>generate logo concepts.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODULE 4: BRAND PROTECTION ─── -->
+  <div class="module-panel" id="panel-m4">
+    <div class="generator-grid">
+      <div>
+        <div class="input-group"><label class="input-label">Brand Name to Check</label><input class="input-field" id="m4-name" type="text" placeholder="e.g. NovaPeak"></div>
+        <div class="input-group"><label class="input-label">Industry / Category</label><input class="input-field" id="m4-industry" type="text" placeholder="e.g. Software / SaaS"></div>
+        <div class="input-group"><label class="input-label">Logo Description</label><input class="input-field" id="m4-logo" type="text" placeholder="e.g. minimalist mountain silhouette in blue"></div>
+        <div class="input-group"><label class="input-label">Target Markets</label><input class="input-field" id="m4-markets" type="text" placeholder="e.g. USA, EU, India"></div>
+        <div class="input-group"><label class="input-label">Known Competitors</label><input class="input-field" id="m4-competitors" type="text" placeholder="e.g. Salesforce, HubSpot, Monday.com"></div>
+        <button class="generate-btn" onclick="runModule('m4')">🛡️ Run Protection Analysis</button>
+      </div>
+      <div class="output-panel">
+        <div class="output-topbar"><span class="output-topbar-title">// Brand Protection Report</span><div class="terminal-dots"><div class="terminal-dot dot-r"></div><div class="terminal-dot dot-y"></div><div class="terminal-dot dot-g"></div></div></div>
+        <div class="output-body" id="out-m4"><div class="output-placeholder"><div class="output-placeholder-icon">🛡️</div><div class="output-placeholder-text">Enter your brand details<br>to run a protection analysis.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODULE 5: CONTENT AUTOMATION ─── -->
+  <div class="module-panel" id="panel-m5">
+    <div class="generator-grid">
+      <div>
+        <div class="input-group"><label class="input-label">Brand Name</label><input class="input-field" id="m5-name" type="text" placeholder="e.g. NovaPeak"></div>
+        <div class="input-group"><label class="input-label">Brand Description</label><input class="input-field" id="m5-desc" type="text" placeholder="e.g. AI-powered clean energy platform"></div>
+        <div class="input-group"><label class="input-label">Target Audience</label><input class="input-field" id="m5-audience" type="text" placeholder="e.g. sustainability-focused enterprises"></div>
+        <div class="input-group"><label class="input-label">Tone of Voice</label>
+          <select class="input-field" id="m5-tone">
+            <option>Inspiring & Visionary</option>
+            <option>Professional & Authoritative</option>
+            <option>Friendly & Approachable</option>
+            <option>Bold & Disruptive</option>
+            <option>Minimal & Clean</option>
+            <option>Playful & Fun</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">Content Types Needed</label>
+          <div class="tag-pills">
+            <span class="tag-pill selected" onclick="togglePill(this)">Taglines</span>
+            <span class="tag-pill selected" onclick="togglePill(this)">Homepage Hero</span>
+            <span class="tag-pill selected" onclick="togglePill(this)">Instagram Captions</span>
+            <span class="tag-pill" onclick="togglePill(this)">LinkedIn Post</span>
+            <span class="tag-pill" onclick="togglePill(this)">Email Subject Lines</span>
+            <span class="tag-pill" onclick="togglePill(this)">About Us Copy</span>
+          </div>
+        </div>
+        <div class="input-group"><label class="input-label">Key Differentiator / USP</label><textarea class="input-field" id="m5-usp" style="height:70px;" placeholder="What makes you different?"></textarea></div>
+        <button class="generate-btn" onclick="runModule('m5')">📝 Generate Content Package</button>
+      </div>
+      <div class="output-panel">
+        <div class="output-topbar"><span class="output-topbar-title">// Content Package</span><div class="terminal-dots"><div class="terminal-dot dot-r"></div><div class="terminal-dot dot-y"></div><div class="terminal-dot dot-g"></div></div></div>
+        <div class="output-body" id="out-m5"><div class="output-placeholder"><div class="output-placeholder-icon">📝</div><div class="output-placeholder-text">Fill in brand details<br>to generate content.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODULE 6: SENTIMENT ─── -->
+  <div class="module-panel" id="panel-m6">
+    <div class="generator-grid">
+      <div>
+        <div class="input-group"><label class="input-label">Customer Feedback (one per line)</label><textarea class="input-field" id="m6-feedback" style="height:160px;" placeholder="The product exceeded my expectations!&#10;Delivery was slow but quality was ok.&#10;Terrible customer service, would not recommend.&#10;Great value for money, will buy again."></textarea></div>
+        <div class="input-group"><label class="input-label">Brand / Product Context</label><input class="input-field" id="m6-context" type="text" placeholder="e.g. SaaS project management tool"></div>
+        <div class="input-group"><label class="input-label">Focus Area</label>
+          <select class="input-field" id="m6-focus">
+            <option value="">All aspects</option>
+            <option>Product quality</option>
+            <option>Customer service</option>
+            <option>Pricing & value</option>
+            <option>UX / Interface</option>
+            <option>Delivery & logistics</option>
+          </select>
+        </div>
+        <button class="generate-btn" onclick="runModule('m6')">📊 Analyse Sentiment</button>
+      </div>
+      <div class="output-panel">
+        <div class="output-topbar"><span class="output-topbar-title">// Sentiment Analysis Report</span><div class="terminal-dots"><div class="terminal-dot dot-r"></div><div class="terminal-dot dot-y"></div><div class="terminal-dot dot-g"></div></div></div>
+        <div class="output-body" id="out-m6"><div class="output-placeholder"><div class="output-placeholder-icon">📊</div><div class="output-placeholder-text">Paste customer feedback<br>to run sentiment analysis.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODULE 7: AD CREATIVES ─── -->
+  <div class="module-panel" id="panel-m7">
+    <div class="generator-grid">
+      <div>
+        <div class="input-group"><label class="input-label">Brand / Product Name</label><input class="input-field" id="m7-name" type="text" placeholder="e.g. NovaPeak Energy"></div>
+        <div class="input-group"><label class="input-label">Campaign Goal</label>
+          <select class="input-field" id="m7-goal">
+            <option>Brand Awareness</option>
+            <option>Lead Generation</option>
+            <option>Product Launch</option>
+            <option>Sales / Conversion</option>
+            <option>App Downloads</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">Target Audience</label><input class="input-field" id="m7-audience" type="text" placeholder="e.g. sustainability-focused B2B buyers"></div>
+        <div class="input-group"><label class="input-label">Key Offer / Hook</label><input class="input-field" id="m7-offer" type="text" placeholder="e.g. Free 30-day trial, Save 40%…"></div>
+        <div class="input-group"><label class="input-label">Ad Platforms</label>
+          <div class="tag-pills">
+            <span class="tag-pill selected" onclick="togglePill(this)">Meta / Instagram</span>
+            <span class="tag-pill selected" onclick="togglePill(this)">Google Ads</span>
+            <span class="tag-pill" onclick="togglePill(this)">LinkedIn</span>
+            <span class="tag-pill" onclick="togglePill(this)">YouTube Pre-roll</span>
+            <span class="tag-pill" onclick="togglePill(this)">TikTok</span>
+          </div>
+        </div>
+        <div class="input-group"><label class="input-label">Key Benefits (one per line)</label><textarea class="input-field" id="m7-benefits" style="height:70px;" placeholder="Reduces energy costs by 40%&#10;AI-powered monitoring&#10;Works with existing infrastructure"></textarea></div>
+        <button class="generate-btn" onclick="runModule('m7')">📣 Generate Ad Creatives</button>
+      </div>
+      <div class="output-panel">
+        <div class="output-topbar"><span class="output-topbar-title">// Ad Creative Package</span><div class="terminal-dots"><div class="terminal-dot dot-r"></div><div class="terminal-dot dot-y"></div><div class="terminal-dot dot-g"></div></div></div>
+        <div class="output-body" id="out-m7"><div class="output-placeholder"><div class="output-placeholder-icon">📣</div><div class="output-placeholder-text">Fill in campaign details<br>to generate ad creatives.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODULE 8: AI ASSISTANT ─── -->
+  <div class="module-panel" id="panel-m8">
+    <div class="generator-grid">
+      <div>
+        <p style="font-size:0.72rem; color:var(--muted); line-height:1.8; margin-bottom:1rem;">Your conversational branding strategist. Ask anything — colour palettes, positioning, tone, typography, competitive differentiation.</p>
+        <div class="input-group"><label class="input-label">Suggested Questions</label>
+          <div class="tag-pills">
+            <span class="tag-pill" onclick="quickChat(this)">What colours suit a luxury SaaS brand?</span>
+            <span class="tag-pill" onclick="quickChat(this)">How do I position against big competitors?</span>
+            <span class="tag-pill" onclick="quickChat(this)">Font pairings for a fintech brand?</span>
+            <span class="tag-pill" onclick="quickChat(this)">How to maintain tone consistency?</span>
+            <span class="tag-pill" onclick="quickChat(this)">Brand voice guide for a health startup</span>
+            <span class="tag-pill" onclick="quickChat(this)">What makes a memorable brand name?</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="chat-window" id="chat-window">
+          <div class="chat-msg ai">👋 Welcome to BrandForge AI Assistant. I'm your dedicated branding strategist. Ask me anything — from colour theory to competitive positioning, I'm here to help build a brand that stands out.</div>
+        </div>
+        <div class="chat-input-row">
+          <input class="input-field" id="chat-input" type="text" placeholder="Ask your branding question…" onkeydown="if(event.key==='Enter') sendChat()">
+          <button class="send-btn" onclick="sendChat()">Send →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODULE TAGLINE: TAGLINE GENERATOR ─── -->
+  <div class="module-panel" id="panel-mtagline">
+    <div class="generator-grid">
+      <div>
+        <div class="input-group"><label class="input-label">Brand Name</label><input class="input-field" id="mt-name" type="text" placeholder="e.g. NovaPeak"></div>
+        <div class="input-group"><label class="input-label">Brand Description</label><textarea class="input-field" id="mt-desc" style="height:80px;" placeholder="e.g. An AI-powered clean energy platform for sustainable enterprises"></textarea></div>
+        <div class="input-group"><label class="input-label">Target Audience</label><input class="input-field" id="mt-audience" type="text" placeholder="e.g. sustainability-focused enterprises"></div>
+        <div class="input-group"><label class="input-label">Tagline Style</label>
+          <div class="tag-pills">
+            <span class="tag-pill selected" onclick="togglePill(this)">Punchy & Short</span>
+            <span class="tag-pill selected" onclick="togglePill(this)">Emotional</span>
+            <span class="tag-pill" onclick="togglePill(this)">Witty & Clever</span>
+            <span class="tag-pill" onclick="togglePill(this)">Bold & Declarative</span>
+            <span class="tag-pill" onclick="togglePill(this)">Question Format</span>
+            <span class="tag-pill" onclick="togglePill(this)">Action-Oriented</span>
+          </div>
+        </div>
+        <div class="input-group"><label class="input-label">Brand Tone</label>
+          <select class="input-field" id="mt-tone">
+            <option>Inspiring & Visionary</option>
+            <option>Bold & Disruptive</option>
+            <option>Friendly & Approachable</option>
+            <option>Professional & Authoritative</option>
+            <option>Playful & Fun</option>
+            <option>Minimal & Clean</option>
+          </select>
+        </div>
+        <div class="input-group"><label class="input-label">Key Brand Value / USP</label><input class="input-field" id="mt-usp" type="text" placeholder="e.g. We make clean energy affordable for all"></div>
+        <button class="generate-btn" onclick="runModule('mtagline')">✍️ Generate Taglines</button>
+      </div>
+      <div class="output-panel">
+        <div class="output-topbar"><span class="output-topbar-title">// Tagline Collection</span><div class="terminal-dots"><div class="terminal-dot dot-r"></div><div class="terminal-dot dot-y"></div><div class="terminal-dot dot-g"></div></div></div>
+        <div class="output-body" id="out-mtagline"><div class="output-placeholder"><div class="output-placeholder-icon">✍️</div><div class="output-placeholder-text">Fill in brand details<br>to generate taglines.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section reveal" id="features-section">
+  <div class="features-inner">
+    <div class="features-header">
+      <h2 class="features-title">Ten Modules.<br>One Platform.</h2>
+      <p class="features-intro">Every component of a brand identity handled by a dedicated AI module — each trained for its specific task, feeding seamlessly into the next. BrandForge AI delivers a coherent, consistent brand package from a single input.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-cell"><span class="feature-icon">👤</span><div class="feature-name">User Input Module</div><div class="feature-desc">Collects industry, keywords, audience, and tone. Validates and sends structured data to all downstream modules.</div><span class="feature-tag">NLP · Validation</span></div>
+      <div class="feature-cell"><span class="feature-icon">✦</span><div class="feature-name">Brand Name Engine</div><div class="feature-desc">Generates culturally resonant brand names using LLMs with semantic scoring and domain availability hints.</div><span class="feature-tag">NLP + LLM</span></div>
+      <div class="feature-cell"><span class="feature-icon">🎨</span><div class="feature-name">Logo Synthesis</div><div class="feature-desc">Produces 3 unique logo concepts with ready-to-use Stable Diffusion prompts, colour codes, and typography.</div><span class="feature-tag">Diffusion Model</span></div>
+      <div class="feature-cell"><span class="feature-icon">🛡️</span><div class="feature-name">Brand Protection AI</div><div class="feature-desc">Detects logo plagiarism risks, similar domain conflicts, and trademark vulnerabilities by market.</div><span class="feature-tag">Risk Analysis</span></div>
+      <div class="feature-cell"><span class="feature-icon">📝</span><div class="feature-name">Content Automation</div><div class="feature-desc">Taglines, website hero copy, Instagram and LinkedIn captions — tone-matched to your brand voice.</div><span class="feature-tag">Fine-tuned GPT</span></div>
+      <div class="feature-cell"><span class="feature-icon">📊</span><div class="feature-name">Sentiment Analysis</div><div class="feature-desc">Analyses customer feedback — classifies positive, neutral, negative with actionable brand improvement suggestions.</div><span class="feature-tag">ML Classifier</span></div>
+      <div class="feature-cell"><span class="feature-icon">📣</span><div class="feature-name">Ad Creative Generator</div><div class="feature-desc">Platform-native ad copy, banner design briefs, video scripts, and thumbnail concepts per campaign.</div><span class="feature-tag">Generative AI</span></div>
+      <div class="feature-cell"><span class="feature-icon">🤖</span><div class="feature-name">Branding Assistant</div><div class="feature-desc">Conversational AI strategist for colour palettes, positioning, tone consistency, and brand guidelines.</div><span class="feature-tag">LLM Chat</span></div>
+      <div class="feature-cell"><span class="feature-icon">✍️</span><div class="feature-name">Tagline Generator</div><div class="feature-desc">Generates 15+ memorable taglines across styles — punchy, emotional, witty, and bold — tone-matched to your brand voice.</div><span class="feature-tag">Creative AI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="tech-section reveal" id="tech-section">
+  <div class="section-header"><span class="section-num">02 — Technology</span><h2 class="section-title">AI Stack</h2></div>
+  <div class="tech-grid">
+    <div class="tech-cell"><span class="tech-icon">🧠</span><div class="tech-name">Large Language Models</div><div class="tech-type">Text Generation</div></div>
+    <div class="tech-cell"><span class="tech-icon">🖼️</span><div class="tech-name">Diffusion Models</div><div class="tech-type">Image Synthesis</div></div>
+    <div class="tech-cell"><span class="tech-icon">🔍</span><div class="tech-name">NLP Pipelines</div><div class="tech-type">Concept Extraction</div></div>
+    <div class="tech-cell"><span class="tech-icon">📈</span><div class="tech-name">ML Classifiers</div><div class="tech-type">Sentiment Scoring</div></div>
+    <div class="tech-cell"><span class="tech-icon">🔗</span><div class="tech-name">Orchestration Layer</div><div class="tech-type">Module Integration</div></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="novelty-section reveal" id="novelty-section">
+  <div class="novelty-inner">
+    <div>
+      <div class="novelty-badge">// Unique Value Proposition</div>
+      <h2 class="novelty-title">End-to-End Branding.<br><span>Nothing Else Does This.</span></h2>
+      <p class="novelty-desc">Existing tools — Looka, Namelix, Jasper, Canva AI — each solve one piece of the branding puzzle. BrandForge AI is the first platform to integrate all ten branding functions under one roof, passing context between modules to ensure the output is coherent, consistent, and launch-ready.</p>
+    </div>
+    <div class="comparison-table">
+      <div class="cmp-row"><div class="cmp-cell">Capability</div><div class="cmp-cell">Competitors</div><div class="cmp-cell" style="color:var(--gold-light)">BrandForge AI</div></div>
+      <div class="cmp-row"><div class="cmp-cell">Brand Name Generation</div><div class="cmp-cell"><span class="check">✓</span> Namelix only</div><div class="cmp-cell"><span class="check">✓</span></div></div>
+      <div class="cmp-row"><div class="cmp-cell">Logo Design</div><div class="cmp-cell"><span class="check">✓</span> Looka only</div><div class="cmp-cell"><span class="check">✓</span></div></div>
+      <div class="cmp-row"><div class="cmp-cell">Brand Protection</div><div class="cmp-cell"><span class="cross">✗</span> None</div><div class="cmp-cell"><span class="check">✓</span></div></div>
+      <div class="cmp-row"><div class="cmp-cell">Content Automation</div><div class="cmp-cell"><span class="check">✓</span> Jasper only</div><div class="cmp-cell"><span class="check">✓</span></div></div>
+      <div class="cmp-row"><div class="cmp-cell">Sentiment Analysis</div><div class="cmp-cell"><span class="cross">✗</span> None</div><div class="cmp-cell"><span class="check">✓</span></div></div>
+      <div class="cmp-row"><div class="cmp-cell">Ad Creative Generator</div><div class="cmp-cell"><span class="cross">✗</span> Fragmented</div><div class="cmp-cell"><span class="check">✓</span></div></div>
+      <div class="cmp-row"><div class="cmp-cell">Tagline Generator</div><div class="cmp-cell"><span class="cross">✗</span> None</div><div class="cmp-cell"><span class="check">✓</span></div></div>
+      <div class="cmp-row"><div class="cmp-cell">Integrated Pipeline</div><div class="cmp-cell"><span class="cross">✗</span> Manual handoffs</div><div class="cmp-cell"><span class="check">✓</span> Fully automated</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">BrandForge AI</div>
+  <div>Generative AI–Powered Branding Automation System · 10-Module Platform</div>
+  <div>2025</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
